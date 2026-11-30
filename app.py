@@ -133,6 +133,24 @@ def buat_pdf_laporan(judul, isi):
     konten.append(Spacer(1, 700))
     konten.append(PageBreak())
 
+        # Menghitung ringkasan KPI
+    total_indikator = 0
+    total_terdeteksi = 0
+    total_belum = 0
+
+    for baris in isi.split("\n"):
+        if baris.startswith("DATA_TABEL|"):
+            bagian = baris.split("|")
+
+            total_indikator += int(bagian[2])
+            total_terdeteksi += int(bagian[3])
+            total_belum += int(bagian[4])
+
+    persentase = (
+        (total_terdeteksi / total_indikator) * 100
+        if total_indikator > 0 else 0
+    )
+    
     # Tabel hasil pemeriksaan ESG
     data_tabel = [
         ["Aspek ESG", "Total", "Terdeteksi", "Belum Terdeteksi"]
@@ -171,6 +189,39 @@ def buat_pdf_laporan(judul, isi):
     ]))
 
     konten.append(tabel)
+        # KARTU RINGKASAN KPI
+    konten.append(Spacer(1, 20))
+
+    data_kpi = [[
+        f"TOTAL INDIKATOR\n{total_indikator}",
+        f"TERDETEKSI\n{total_terdeteksi}",
+        f"BELUM TERDETEKSI\n{total_belum}",
+        f"CAKUPAN ESG\n{persentase:.1f}%"
+    ]]
+
+    tabel_kpi = Table(
+        data_kpi,
+        colWidths=[125, 125, 125, 125],
+        rowHeights=[75]
+    )
+
+    tabel_kpi.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (0, 0), colors.HexColor("#17365D")),
+        ("BACKGROUND", (1, 0), (1, 0), colors.HexColor("#287A4B")),
+        ("BACKGROUND", (2, 0), (2, 0), colors.HexColor("#C27A20")),
+        ("BACKGROUND", (3, 0), (3, 0), colors.HexColor("#4776A8")),
+        ("TEXTCOLOR", (0, 0), (-1, -1), colors.white),
+        ("FONTNAME", (0, 0), (-1, -1), "Helvetica-Bold"),
+        ("FONTSIZE", (0, 0), (-1, -1), 10),
+        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("BOX", (0, 0), (-1, -1), 1, colors.white),
+        ("LEFTPADDING", (0, 0), (-1, -1), 5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+    ]))
+
+    konten.append(tabel_kpi)
+    konten.append(Spacer(1, 20))
 
     konten.append(Spacer(1, 20))
     gaya_bagian = ParagraphStyle(
