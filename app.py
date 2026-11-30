@@ -289,7 +289,7 @@ def buat_pdf_laporan(judul, isi):
         leading=16,
         textColor=colors.HexColor("#17365D"),
         spaceBefore=10,
-        spaceAfter=8
+        spaceAfter=5
     )
 
     gaya_aspek = ParagraphStyle(
@@ -306,6 +306,9 @@ def buat_pdf_laporan(judul, isi):
     judul_bagian = [
         "RINGKASAN HASIL AUDIT",
         "HASIL PEMERIKSAAN PER ASPEK",
+        "LINGKUNGAN",
+        "SOSIAL",
+        "TATA KELOLA",
         "RINCIAN TEMUAN DAN REKOMENDASI",
         "KESIMPULAN"
     ]
