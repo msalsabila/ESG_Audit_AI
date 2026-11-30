@@ -296,10 +296,10 @@ def buat_pdf_laporan(judul, isi):
         "GayaAspek",
         parent=gaya["BodyText"],
         fontSize=10,
-        leading=16,
-        textColor=colors.HexColor("#287A4B"),
-        spaceBefore=6,
-        spaceAfter=8
+        leading=14,
+        textColor=colors.HexColor("#333333"),
+        spaceBefore=2,
+        spaceAfter=3
     )
 
     # Isi laporan lainnya
@@ -348,7 +348,7 @@ def buat_pdf_laporan(judul, isi):
                         )
                     )
 
-            konten.append(Spacer(1, 7))
+            konten.append(Spacer(1, 4))
             
     # Mengambil identitas perusahaan dari isi laporan
     nama_perusahaan = "Tidak dicantumkan"
