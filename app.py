@@ -438,30 +438,140 @@ st.sidebar.caption("Versi 1.0 | Proyek Akademik")
 
 # Halaman Beranda
 if menu == "Beranda":
-    st.title("🌱 Sistem Audit ESG Berbasis AI")
-    st.subheader("Selamat Datang di Dashboard ESG Audit AI")
 
-    st.write(
-        "Aplikasi ini membantu proses analisis dokumen "
-        "perusahaan berdasarkan aspek lingkungan, sosial, "
-        "dan tata kelola."
-    )
+    st.markdown("""
+        <style>
+        .hero-esg {
+            background: linear-gradient(135deg, #17365D, #287A4B);
+            padding: 35px 30px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 25px;
+        }
 
-    st.info(
-        "Silakan pilih menu di sebelah kiri untuk memulai "
-        "proses audit ESG."
-    )
+        .hero-esg h1 {
+            color: white;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .hero-esg p {
+            color: #E8F0EA;
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+
+        .kartu-esg {
+            background: white;
+            border: 1px solid #E0E6ED;
+            border-radius: 15px;
+            padding: 22px 18px;
+            min-height: 175px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .kartu-esg h3 {
+            color: #17365D;
+            font-size: 18px;
+        }
+
+        .kartu-esg p {
+            color: #555555;
+            font-size: 14px;
+        }
+
+        .label-esg {
+            color: #287A4B;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
+    st.markdown("""
+        <div class="hero-esg">
+            <div style="font-size:14px; letter-spacing:2px;">
+                ESG AUDIT AI
+            </div>
+            <h1>Sistem Audit Berbasis Kecerdasan Buatan</h1>
+            <p>
+                Platform analisis dokumen perusahaan untuk
+                membantu pemeriksaan aspek Environmental,
+                Social, dan Governance.
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("### Mengenal Aspek Pemeriksaan ESG")
 
     kolom1, kolom2, kolom3 = st.columns(3)
 
     with kolom1:
-        st.success("🌳 AUDIT LINGKUNGAN")
+        st.markdown("""
+            <div class="kartu-esg">
+                <div style="font-size:35px;">🌱</div>
+                <div class="label-esg">ENVIRONMENTAL</div>
+                <h3>Audit Lingkungan</h3>
+                <p>
+                    Analisis indikator lingkungan terkait
+                    pengelolaan sumber daya dan dampak lingkungan.
+                </p>
+            </div>
+        """, unsafe_allow_html=True)
 
     with kolom2:
-        st.warning("👥 AUDIT SOSIAL")
+        st.markdown("""
+            <div class="kartu-esg">
+                <div style="font-size:35px;">👥</div>
+                <div class="label-esg">SOCIAL</div>
+                <h3>Audit Sosial</h3>
+                <p>
+                    Analisis indikator sosial terkait tenaga kerja,
+                    masyarakat, dan tanggung jawab sosial.
+                </p>
+            </div>
+        """, unsafe_allow_html=True)
 
     with kolom3:
-        st.info("🏢 AUDIT TATA KELOLA")
+        st.markdown("""
+            <div class="kartu-esg">
+                <div style="font-size:35px;">🏢</div>
+                <div class="label-esg">GOVERNANCE</div>
+                <h3>Audit Tata Kelola</h3>
+                <p>
+                    Analisis indikator tata kelola, transparansi,
+                    kepatuhan, dan manajemen risiko.
+                </p>
+            </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("---")
+
+    st.markdown("### Alur Penggunaan Aplikasi")
+
+    st.markdown("""
+    **01 — Unggah Dokumen**  
+    Masukkan dokumen perusahaan dalam format PDF.
+
+    **02 — Analisis ESG**  
+    Lakukan pemeriksaan pada aspek lingkungan,
+    sosial, dan tata kelola.
+
+    **03 — Analisis Dokumen AI**  
+    Lihat hasil analisis indikator berdasarkan isi dokumen.
+
+    **04 — Temuan Audit**  
+    Tinjau hasil pemeriksaan dan rekomendasi.
+
+    **05 — Laporan Audit**  
+    Unduh hasil pemeriksaan dalam bentuk laporan PDF.
+    """)
+
+    st.info(
+        "Gunakan menu navigasi di sebelah kiri untuk "
+        "memulai pemeriksaan dokumen perusahaan."
+    )
 
 # Halaman lainnya
 
