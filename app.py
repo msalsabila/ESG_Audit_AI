@@ -284,7 +284,7 @@ def buat_pdf_laporan(judul, isi):
         "KESIMPULAN"
     ]
 
-        for baris in isi.split("\n"):
+    for baris in isi.split("\n"):
         if (
             baris.strip()
             and not baris.startswith("DATA_TABEL|")
@@ -292,6 +292,7 @@ def buat_pdf_laporan(judul, isi):
             and not baris.startswith("Nama Dokumen:")
             and not baris.startswith("Tanggal Pemeriksaan:")
         ):
+            # Isi kode yang sudah ada di bawah kondisi ini tetap dipertahankan
 
             # Memulai rincian temuan pada halaman baru
             if baris.strip().upper() == "RINCIAN TEMUAN DAN REKOMENDASI":
