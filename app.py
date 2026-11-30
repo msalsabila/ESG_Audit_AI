@@ -318,20 +318,19 @@ def buat_pdf_laporan(judul, isi):
             and not baris.startswith("Nama Dokumen:")
             and not baris.startswith("Tanggal Pemeriksaan:")
         ):
-            # Isi kode yang sudah ada di bawah kondisi ini tetap dipertahankan
-
             # Memulai rincian temuan pada halaman baru
             if baris.strip().upper() == "RINCIAN TEMUAN DAN REKOMENDASI":
                 konten.append(PageBreak())
 
-            if baris.strip().upper() in judul_bagian:
+            elif baris.strip().upper() in judul_bagian:
                 konten.append(
                     Paragraph(
                         escape(baris),
                         gaya_bagian
                     )
                 )
-                       else:
+
+            else:
                 if baris.strip().startswith(
                     ("Lingkungan:", "Sosial:", "Tata Kelola:")
                 ):
@@ -350,6 +349,7 @@ def buat_pdf_laporan(judul, isi):
                     )
 
             konten.append(Spacer(1, 7))
+            
     # Mengambil identitas perusahaan dari isi laporan
     nama_perusahaan = "Tidak dicantumkan"
     tanggal_pemeriksaan = "Tidak dicantumkan"
