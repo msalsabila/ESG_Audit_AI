@@ -133,7 +133,7 @@ def buat_pdf_laporan(judul, isi):
     konten.append(Spacer(1, 700))
     konten.append(PageBreak())
 
-        # Menghitung ringkasan KPI
+    # Menghitung ringkasan KPI
     total_indikator = 0
     total_terdeteksi = 0
     total_belum = 0
