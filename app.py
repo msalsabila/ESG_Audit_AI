@@ -138,18 +138,17 @@ def buat_pdf_laporan(judul, isi):
     total_terdeteksi = 0
     total_belum = 0
 
-    for baris in isi.split("\n"):
-        if baris.startswith("DATA_TABEL|"):
-            bagian = baris.split("|")
-
+    for baris_data in isi.splitlines():
+        if baris_data.startswith("DATA_TABEL|"):
+            bagian = baris_data.split("|")
             total_indikator += int(bagian[2])
             total_terdeteksi += int(bagian[3])
             total_belum += int(bagian[4])
 
-    persentase = (
-        (total_terdeteksi / total_indikator) * 100
-        if total_indikator > 0 else 0
-    )
+    if total_indikator > 0:
+        persentase = (total_terdeteksi / total_indikator) * 100
+    else:
+        persentase = 0
 
     # Mengambil identitas laporan
     nama_perusahaan = "Tidak dicantumkan"
