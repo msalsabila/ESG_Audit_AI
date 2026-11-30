@@ -150,6 +150,48 @@ def buat_pdf_laporan(judul, isi):
         (total_terdeteksi / total_indikator) * 100
         if total_indikator > 0 else 0
     )
+
+        # Mengambil identitas laporan
+    nama_perusahaan = "Tidak dicantumkan"
+    nama_dokumen = "Tidak dicantumkan"
+    tanggal_pemeriksaan = "Tidak dicantumkan"
+
+    for baris in isi.split("\n"):
+        if baris.startswith("Nama Perusahaan:"):
+            nama_perusahaan = baris.split(":", 1)[1].strip()
+
+        elif baris.startswith("Nama Dokumen:"):
+            nama_dokumen = baris.split(":", 1)[1].strip()
+
+        elif baris.startswith("Tanggal Pemeriksaan:"):
+            tanggal_pemeriksaan = baris.split(":", 1)[1].strip()
+
+    # Identitas laporan di halaman kedua
+    gaya_info = ParagraphStyle(
+        "GayaInfo",
+        parent=gaya["BodyText"],
+        fontSize=10,
+        leading=16,
+        textColor=colors.HexColor("#17365D"),
+        spaceAfter=5
+    )
+
+    konten.append(Paragraph(
+        f"<b>Nama Perusahaan:</b> {escape(nama_perusahaan)}",
+        gaya_info
+    ))
+
+    konten.append(Paragraph(
+        f"<b>Nama Dokumen:</b> {escape(nama_dokumen)}",
+        gaya_info
+    ))
+
+    konten.append(Paragraph(
+        f"<b>Tanggal Pemeriksaan:</b> {escape(tanggal_pemeriksaan)}",
+        gaya_info
+    ))
+
+    konten.append(Spacer(1, 12))
     
     # Tabel hasil pemeriksaan ESG
     data_tabel = [
@@ -243,8 +285,14 @@ def buat_pdf_laporan(judul, isi):
         "KESIMPULAN"
     ]
 
-    for baris in isi.split("\n"):
-        if baris.strip() and not baris.startswith("DATA_TABEL|"):
+        for baris in isi.split("\n"):
+        if (
+            baris.strip()
+            and not baris.startswith("DATA_TABEL|")
+            and not baris.startswith("Nama Perusahaan:")
+            and not baris.startswith("Nama Dokumen:")
+            and not baris.startswith("Tanggal Pemeriksaan:")
+        ):
 
             # Memulai rincian temuan pada halaman baru
             if baris.strip().upper() == "RINCIAN TEMUAN DAN REKOMENDASI":
