@@ -281,16 +281,8 @@ def buat_pdf_laporan(judul, isi):
     konten.append(Spacer(1, 20))
 
     konten.append(Spacer(1, 20))
+    
     gaya_bagian = ParagraphStyle(
-            gaya_aspek = ParagraphStyle(
-        "GayaAspek",
-        parent=gaya["BodyText"],
-        fontSize=10,
-        leading=16,
-        textColor=colors.HexColor("#287A4B"),
-        spaceBefore=6,
-        spaceAfter=8
-    )
         "GayaBagian",
         parent=gaya["Heading2"],
         fontSize=12,
@@ -299,7 +291,16 @@ def buat_pdf_laporan(judul, isi):
         spaceBefore=10,
         spaceAfter=8
     )
-  
+
+    gaya_aspek = ParagraphStyle(
+        "GayaAspek",
+        parent=gaya["BodyText"],
+        fontSize=10,
+        leading=16,
+        textColor=colors.HexColor("#287A4B"),
+        spaceBefore=6,
+        spaceAfter=8
+    )
 
     # Isi laporan lainnya
     judul_bagian = [
