@@ -282,6 +282,15 @@ def buat_pdf_laporan(judul, isi):
 
     konten.append(Spacer(1, 20))
     gaya_bagian = ParagraphStyle(
+            gaya_aspek = ParagraphStyle(
+        "GayaAspek",
+        parent=gaya["BodyText"],
+        fontSize=10,
+        leading=16,
+        textColor=colors.HexColor("#287A4B"),
+        spaceBefore=6,
+        spaceAfter=8
+    )
         "GayaBagian",
         parent=gaya["Heading2"],
         fontSize=12,
@@ -321,13 +330,23 @@ def buat_pdf_laporan(judul, isi):
                         gaya_bagian
                     )
                 )
-            else:
-                konten.append(
-                    Paragraph(
-                        escape(baris),
-                        gaya["BodyText"]
+                       else:
+                if baris.strip().startswith(
+                    ("Lingkungan:", "Sosial:", "Tata Kelola:")
+                ):
+                    konten.append(
+                        Paragraph(
+                            escape(baris),
+                            gaya_aspek
+                        )
                     )
-                )
+                else:
+                    konten.append(
+                        Paragraph(
+                            escape(baris),
+                            gaya["BodyText"]
+                        )
+                    )
 
             konten.append(Spacer(1, 7))
     # Mengambil identitas perusahaan dari isi laporan
