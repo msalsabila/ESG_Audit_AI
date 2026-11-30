@@ -151,7 +151,7 @@ def buat_pdf_laporan(judul, isi):
         if total_indikator > 0 else 0
     )
 
-        # Mengambil identitas laporan
+    # Mengambil identitas laporan
     nama_perusahaan = "Tidak dicantumkan"
     nama_dokumen = "Tidak dicantumkan"
     tanggal_pemeriksaan = "Tidak dicantumkan"
