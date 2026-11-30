@@ -191,6 +191,22 @@ def buat_pdf_laporan(judul, isi):
     ))
 
     konten.append(Spacer(1, 12))
+
+        # Judul ringkasan tabel
+    gaya_ringkasan = ParagraphStyle(
+        "GayaRingkasan",
+        parent=gaya["Heading2"],
+        fontSize=13,
+        leading=18,
+        textColor=colors.HexColor("#17365D"),
+        spaceBefore=12,
+        spaceAfter=12
+    )
+
+    konten.append(Paragraph(
+        "RINGKASAN HASIL PEMERIKSAAN ESG",
+        gaya_ringkasan
+    ))
     
     # Tabel hasil pemeriksaan ESG
     data_tabel = [
