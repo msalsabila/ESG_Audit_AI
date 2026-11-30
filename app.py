@@ -1,5 +1,29 @@
 
 import streamlit as st
+st.markdown("""
+    <style>
+
+    [data-testid="stSidebar"] {
+        background-color: #F0F4F2;
+        border-right: 1px solid #D8E2DC;
+    }
+
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3 {
+        color: #17365D;
+    }
+
+    [data-testid="stSidebar"] p {
+        color: #44544C;
+    }
+
+    [data-testid="stSidebar"] hr {
+        border-color: #D0DDD5;
+    }
+
+    </style>
+""", unsafe_allow_html=True)
 import io
 from pypdf import PdfReader
 
